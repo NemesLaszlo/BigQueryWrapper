@@ -46,6 +46,9 @@ var orders = await connection.QueryAsync<Order>("SELECT * FROM orders WHERE cust
 It does not do bulk loading, streaming inserts or table management through the API. Use Google's client for those; both
 work side by side.
 
+It is not an Entity Framework Core provider either: EF Core cannot map entities to BigQuery through it. An application
+that uses EF Core for its own database can query BigQuery with this library next to it.
+
 ## How it works
 
 [![BigQueryWrapper sits between ADO.NET code, Dapper or DataTable and Google's client library, which talks to BigQuery or an emulator](https://raw.githubusercontent.com/NemesLaszlo/BigQueryWrapper/main/docs/diagrams/architecture.png)](https://github.com/NemesLaszlo/BigQueryWrapper/blob/main/docs/architecture.md)

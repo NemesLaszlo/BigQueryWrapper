@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-23
+
+### Fixed
+
+- A job that BigQuery reports as failed when it is created is not asked for again, so its message stays.
+
+### Documentation
+
+- The README says that this is not an Entity Framework Core provider.
+
 ## [1.0.0] - 2026-12-23
 
 First public release. The library was used privately before; the notes below are for projects that move from that
@@ -50,5 +60,6 @@ version.
 - A command could not be used again after a timeout.
 - One HTTP client was created, and never released, per command; it is now one per connection.
 
-[Unreleased]: https://github.com/NemesLaszlo/BigQueryWrapper/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/NemesLaszlo/BigQueryWrapper/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/NemesLaszlo/BigQueryWrapper/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/NemesLaszlo/BigQueryWrapper/releases/tag/v1.0.0

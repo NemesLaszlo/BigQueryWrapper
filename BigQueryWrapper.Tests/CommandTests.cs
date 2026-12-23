@@ -126,6 +126,20 @@ public class CommandTests
     }
 
     [Test]
+    public async Task Does_not_ask_again_for_a_job_that_has_already_failed()
+    {
+        _server.FinishAtOnce = true;
+        _server.Failure = ("SELECT", "Table not found");
+        _server.PollStatus = HttpStatusCode.Forbidden;
+        await using var command = new BQCommand("SELECT 1", _connection);
+
+        await Assert.ThatAsync(() => command.ExecuteNonQueryAsync(),
+            Throws.InstanceOf<GoogleApiException>().With.Message.Contains("Table not found"));
+
+        Assert.That(_server.CancelledJobs, Is.Empty);
+    }
+
+    [Test]
     public async Task Continues_with_the_job_when_its_creation_was_repeated()
     {
         _server.ConflictOnInsert = true;
@@ -241,6 +255,16 @@ public class CommandTests
             _connection.BeginTransaction().Dispose();
 
         Assert.That(_server.Texts, Is.EqualTo(new[] { "SELECT 1", "BEGIN TRANSACTION", "ROLLBACK TRANSACTION" }));
+    }
+
+    [Test]
+    public async Task Finds_the_session_of_a_job_that_finished_at_once()
+    {
+        _server.FinishAtOnce = true; // the answer to the creation has no session yet
+
+        await using var transaction = (BQTransaction)await _connection.BeginTransactionAsync();
+
+        Assert.That(transaction.BigQuerySessionId, Is.EqualTo("session-1"));
     }
 
     [Test]
