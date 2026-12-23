@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,slnx,json,yml,yaml,md,svg}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+max_line_length = 140
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+csharp_prefer_braces = when_multiline:silent
+dotnet_diagnostic.IDE0005.severity = warning
+
+# The ADO.NET base classes decide these: DbDataReader and DbParameterCollection are not generic collections, and the
+# IDataRecord contract asks for IndexOutOfRangeException when a column does not exist.
+dotnet_diagnostic.CA1010.severity = none
+dotnet_diagnostic.CA2201.severity = none
+
+[{BigQueryWrapper.Tests,samples}/**.cs]
+# Test names read as sentences with underscores.
+dotnet_diagnostic.CA1707.severity = none
+# Literal arrays, one-off serializer options and culture-dependent formatting of digits are fine in a test.
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA1869.severity = none
+dotnet_diagnostic.CA1305.severity = none

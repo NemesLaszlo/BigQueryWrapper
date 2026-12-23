@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup Label="Package">
+    <PackageId>BigQueryWrapper</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>László Nemes</Authors>
+    <Copyright>Copyright (c) 2023-2026 László Nemes</Copyright>
+    <Description>ADO.NET provider for Google BigQuery: DbConnection, DbCommand, DbDataReader, parameters and transactions over the official Google.Cloud.BigQuery.V2 client. Works with Dapper and DataTable.</Description>
+    <PackageTags>bigquery;google-bigquery;ado-net;dbconnection;dapper;sql;gcp</PackageTags>
+    <PackageProjectUrl>https://github.com/NemesLaszlo/BigQueryWrapper</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/NemesLaszlo/BigQueryWrapper</RepositoryUrl>
+    <PackageReleaseNotes>https://github.com/NemesLaszlo/BigQueryWrapper/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <!-- A file, not an expression: nuget.org accepts expressions only for OSI and FSF approved licenses. -->
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <!-- Symbols inside the assembly: one file to upload to nuget.org, which takes symbol packages only with an API key. -->
+    <DebugType>embedded</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../LICENSE" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="../assets/icon.png" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Cloud.BigQuery.V2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="BigQueryWrapper.Tests" />
+  </ItemGroup>
+
+</Project>

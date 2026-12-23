@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="BigQueryWrapper: a database held between two braces">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#background)"/>
+  <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 58c-18 0-24 9-24 25v21c0 14-5 21-16 24 11 3 16 10 16 24v21c0 16 6 25 24 25"/>
+    <path d="M186 58c18 0 24 9 24 25v21c0 14 5 21 16 24-11 3-16 10-16 24v21c0 16-6 25-24 25"/>
+  </g>
+  <g fill="#fff">
+    <ellipse cx="128" cy="84" rx="44" ry="16"/>
+    <path d="M84 98c6 9 23 15 44 15s38-6 44-15v22c0 9-20 16-44 16s-44-7-44-16z" opacity=".88"/>
+    <path d="M84 135c6 9 23 15 44 15s38-6 44-15v28c0 9-20 16-44 16s-44-7-44-16z" opacity=".72"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/QuickStart/QuickStart.csproj" />
+  </Folder>
+  <Project Path="BigQueryWrapper.Tests/BigQueryWrapper.Tests.csproj" />
+  <Project Path="BigQueryWrapper/BigQueryWrapper.csproj" />
+</Solution>

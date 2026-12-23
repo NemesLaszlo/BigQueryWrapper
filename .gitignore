@@ -1,0 +1,36 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Credentials: a service account key never belongs in the repository
+*.pem
+*.p12
+*.pfx
+*.key
+*credential*.json
+*service-account*.json
+secrets.json
+.env
+.env.*
+
+# Claude Code: local settings, review packs, and plans, which stay on the machine
+.claude/settings.local.json
+.claude/worktrees/
+.local/
+_Plans/
+.playwright-mcp/
+
+# Operating systems
+.DS_Store
+Thumbs.db
