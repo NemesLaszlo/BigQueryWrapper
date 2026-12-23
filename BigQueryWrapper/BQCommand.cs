@@ -213,6 +213,8 @@ public class BQCommand : DbCommand
         {
             var job = await CreateJobAsync(running, parameters, options, cancellationToken).ConfigureAwait(false);
             isCreated = true;
+            if (job.State == JobState.Done)
+                return job;
             var polling = new PollSettings(Expiration.FromTimeout(Timeout), FirstPollDelay, PollDelayMultiplier, MaxPollDelay);
             return await job.PollUntilCompletedAsync(null, polling, cancellationToken).ConfigureAwait(false);
         }

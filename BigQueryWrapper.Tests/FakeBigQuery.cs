@@ -43,6 +43,9 @@ internal sealed class FakeBigQuery : IDisposable
     /// <summary>While true, jobs stay in the RUNNING state.</summary>
     public bool NeverFinish { get; set; }
 
+    /// <summary>When set, the answer to a job's creation already reports it as finished.</summary>
+    public bool FinishAtOnce { get; set; }
+
     /// <summary>How long the answer to a job's creation takes; the job exists from the start.</summary>
     public TimeSpan InsertDelay { get; set; }
 
@@ -197,8 +200,8 @@ internal sealed class FakeBigQuery : IDisposable
     private JsonObject Describe(JsonNode job, string id, bool isInsert)
     {
         var query = job["configuration"]!["query"]!;
-        var status = new JsonObject { ["state"] = isInsert || NeverFinish ? "RUNNING" : "DONE" };
-        if (!isInsert && Failure is { } failure && ((string)query["query"]!).Contains(failure.Text, StringComparison.Ordinal))
+        var status = new JsonObject { ["state"] = (isInsert && !FinishAtOnce) || NeverFinish ? "RUNNING" : "DONE" };
+        if ((!isInsert || FinishAtOnce) && Failure is { } failure && ((string)query["query"]!).Contains(failure.Text, StringComparison.Ordinal))
         {
             JsonObject Error() => new() { ["reason"] = "invalidQuery", ["message"] = failure.Message };
             status["errorResult"] = Error();
