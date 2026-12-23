@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
-- A job that BigQuery reports as finished when it is created is not asked for again, so a failure keeps its message.
+- A job that BigQuery reports as failed when it is created is not asked for again, so its message stays.
 
 ### Documentation
 

@@ -258,6 +258,16 @@ public class CommandTests
     }
 
     [Test]
+    public async Task Finds_the_session_of_a_job_that_finished_at_once()
+    {
+        _server.FinishAtOnce = true; // the answer to the creation has no session yet
+
+        await using var transaction = (BQTransaction)await _connection.BeginTransactionAsync();
+
+        Assert.That(transaction.BigQuerySessionId, Is.EqualTo("session-1"));
+    }
+
+    [Test]
     public async Task Rolls_back_once()
     {
         await using (var transaction = await _connection.BeginTransactionAsync())

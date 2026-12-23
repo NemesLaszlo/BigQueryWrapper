@@ -213,7 +213,8 @@ public class BQCommand : DbCommand
         {
             var job = await CreateJobAsync(running, parameters, options, cancellationToken).ConfigureAwait(false);
             isCreated = true;
-            if (job.State == JobState.Done)
+            // Only a failure is final here: the statistics, a session's id among them, come with the finished job.
+            if (job.Status?.ErrorResult is not null)
                 return job;
             var polling = new PollSettings(Expiration.FromTimeout(Timeout), FirstPollDelay, PollDelayMultiplier, MaxPollDelay);
             return await job.PollUntilCompletedAsync(null, polling, cancellationToken).ConfigureAwait(false);
