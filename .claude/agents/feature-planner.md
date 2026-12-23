@@ -208,7 +208,7 @@ Once tasks are validated, build and validate the implementation plan.
 - **Compatibility**: Does the public API, a connection string key, the type mapping or an error message change? What must users of the library do?
 - **Risk areas**: Complex integrations, breaking changes, performance concerns, third-party API limits?
 - **Verification plan**: How do we prove it works? Manual test steps + automated test expectations
-- **Evidence plan**: What before/after proof each task will produce (AGENTS.md, Evidence): screenshots or a live checklist for UI, request and response pairs, test counts or measured numbers for everything else
+- **Evidence plan**: What before/after proof each task will produce (AGENTS.md, Plans and evidence): a test that fails without the change, request and response pairs, or measured numbers
 
 ### Output Format
 
