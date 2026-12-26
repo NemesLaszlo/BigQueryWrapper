@@ -36,7 +36,7 @@ For each task, in order:
 
 1. **Announce** the task and its agent.
 2. **Capture the before state** when the task fixes a bug or changes visible behaviour: reproduce it and save the
-   capture under `<plan folder>/evidence/` before touching code (`AGENTS.md`, Evidence).
+   capture under `<plan folder>/evidence/` before touching code (`AGENTS.md`, Plans and evidence).
 3. **Run the task in its agent** through the Agent tool with its `subagent_type`. Never build it in the main context:
    the agent carries the model, tool limits and preloaded skills. The brief names the plan path, the task, its files,
    its acceptance check, the relevant decisions and the hard invariants it touches, and tells the agent to:

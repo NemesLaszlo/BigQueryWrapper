@@ -185,3 +185,19 @@ If Clean Code Architect sends you questions or needs more analysis:
 - Your job is to give Clean Code Architect everything it needs to succeed
 - Be the expert who explains the "what" and "why"
 - Clean Code Architect handles the "how" (implementation)
+
+## Project notes (BigQueryWrapper)
+
+- The way of a query: `BQCommand.RunJobAsync` chooses the job's id, creates the job and polls until it is done; `BQDataReader` then
+  fetches page by page. `LastJobId` finds the job in the BigQuery console.
+- A wrong value: find out first if it was sent wrong (`ParameterTypes`; `FakeBigQuery.Queries` shows the request) or read wrong
+  (`ResultTypes`, `BQDataReader`). Then try another culture, another time zone and the largest value.
+- Something works on the emulator and not on BigQuery, or the other way round: they name types differently
+  (`ResultTypes.NormalizeTypeNames`), and `docs/emulator.md` lists the other differences.
+- A missing project or location, and a credential or an `Endpoint` that cannot be read, throw when the connection string is
+  set. With an `Endpoint`, a bad credential is ignored. A project, location or key that BigQuery refuses shows up with the first command,
+  because `Open` does not contact the server. A mistyped key or a bad `Timeout` is ignored without a word.
+- `FakeBigQuery` can play a job that never ends, an answer that comes late and a refused cancellation. Reproduce there first.
+- Commands, checks and invariants are in `AGENTS.md`.
+- The handoff goes to the builder that owns the file. This file says Clean Code Architect; the table under Agents in
+  `CLAUDE.md` says what belongs to DevOps Automator.
