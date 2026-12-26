@@ -11,7 +11,8 @@ products also use it as a git submodule and keep its connection strings in their
 
 ## Where to work
 
-A file without a folder is in the folder of the one before it, a test class in the test project.
+Classes and the project file are in `BigQueryWrapper/`, tests in `BigQueryWrapper.Tests/`. Every path with a folder starts at
+the root of the repository.
 
 | If the task touches... | Work in (`BigQueryWrapper/`) | Read first | Proven by (`BigQueryWrapper.Tests/`) |
 |---|---|---|---|

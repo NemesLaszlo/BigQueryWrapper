@@ -199,5 +199,5 @@ If Clean Code Architect sends you questions or needs more analysis:
   because `Open` does not contact the server. A mistyped key or a bad `Timeout` is ignored without a word.
 - `FakeBigQuery` can play a job that never ends, an answer that comes late and a refused cancellation. Reproduce there first.
 - Commands, checks and invariants are in `AGENTS.md`.
-- The handoff goes to the builder that owns the file. Where this file says Clean Code Architect, that is DevOps Automator
-  for workflows and releases.
+- The handoff goes to the builder that owns the file. This file says Clean Code Architect; the table under Agents in
+  `CLAUDE.md` says what belongs to DevOps Automator.
