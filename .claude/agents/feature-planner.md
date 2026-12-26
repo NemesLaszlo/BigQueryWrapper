@@ -313,3 +313,13 @@ If the feature changes or new information surfaces:
 3. **Update the plan** — Show what changed and why
 4. **Re-confirm agent assignments** — Ensure they still make sense
 
+## Project notes (BigQueryWrapper)
+
+- Start from the contract: what does the `System.Data.Common` base class document, and what do other providers do? The plan
+  quotes it.
+- A change to a type names both directions, `docs/types.md`, a test for each direction, and whether an existing caller now
+  gets another type or value. That is a breaking change.
+
+- Bulk loading, streaming inserts, table management and an Entity Framework Core provider are out of scope, as `README.md` says.
+- `REVIEW.md` has the project lenses `value-fidelity`, `ado-net-contract` and `job-lifecycle`. Answer them in the plan, and say what
+  only BigQuery itself can prove.

@@ -81,6 +81,24 @@ BQ_TEST_PROJECT=test-project BQ_TEST_ENDPOINT=http://127.0.0.1:9050 dotnet test 
 `LiveTests.cs` lists the variables for a run against BigQuery itself. Only that run covers transactions, because the
 emulator has no sessions.
 
+### Code
+
+- The async method holds the logic and the sync one waits for it. Every `await` in the library has `ConfigureAwait(false)`.
+- Public classes are named `BQ...`, and all but `BQConnectionInfo` derive from their `System.Data.Common` base class. Helpers
+  are `internal`.
+- File-scoped namespaces, and an XML comment on every public member of the library: a warning of the build, an error in CI.
+  `_field` for private fields of an instance, and lines up to about 140 characters; nothing checks these two.
+- Package versions are in `Directory.Packages.props` only. The library itself has one dependency, Google's client.
+
+### Environment and tests
+
+- Any .NET 10 SDK (`global.json` takes the newest feature band). `dotnet test` needs nothing else: `FakeBigQuery` answers on
+  localhost with what a test prepared, and records what it was sent.
+- The live tests against the emulator need Docker; remove `bqwrapper-test-emulator` afterwards.
+- The emulator accepts any credential and has no sessions. Sign-in, transactions, affected
+  rows, arrays other than of strings, and costs are shown by BigQuery itself only:
+  a run there costs money and needs the owner's yes.
+
 ### Hard invariants and one-way doors
 
 - The project path `BigQueryWrapper/BigQueryWrapper.csproj` and the namespace stay: projects reference them through a
