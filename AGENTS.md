@@ -88,7 +88,7 @@ emulator has no sessions.
   are `internal`.
 - File-scoped namespaces, and an XML comment on every public member of the library: a warning of the build, an error in CI.
   `_field` for private fields of an instance, and lines up to about 140 characters; nothing checks these two.
-- Package versions are in `Directory.Packages.props` only. The library itself has one dependency, Google's client.
+- Versions of dependencies are in `Directory.Packages.props` only. The library itself has one dependency, Google's client.
 
 ### Environment and tests
 

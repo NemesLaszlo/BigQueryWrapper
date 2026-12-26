@@ -194,7 +194,10 @@ If Clean Code Architect sends you questions or needs more analysis:
   (`ResultTypes`, `BQDataReader`). Then try another culture, another time zone and the largest value.
 - Something works on the emulator and not on BigQuery, or the other way round: they name types differently
   (`ResultTypes.NormalizeTypeNames`), and `docs/emulator.md` lists the other differences.
-- A malformed connection string throws when it is set. A wrong project, location or key shows up with the first command,
+- A missing project or location, and a credential or an `Endpoint` that cannot be read, throw when the connection string is
+  set. With an `Endpoint`, a bad credential is ignored. A project, location or key that BigQuery refuses shows up with the first command,
   because `Open` does not contact the server. A mistyped key or a bad `Timeout` is ignored without a word.
 - `FakeBigQuery` can play a job that never ends, an answer that comes late and a refused cancellation. Reproduce there first.
 - Commands, checks and invariants are in `AGENTS.md`.
+- The handoff goes to the builder that owns the file. Where this file says Clean Code Architect, that is DevOps Automator
+  for workflows and releases.

@@ -11,6 +11,8 @@ products also use it as a git submodule and keep its connection strings in their
 
 ## Where to work
 
+A file without a folder is in the folder of the one before it, a test class in the test project.
+
 | If the task touches... | Work in (`BigQueryWrapper/`) | Read first | Proven by (`BigQueryWrapper.Tests/`) |
 |---|---|---|---|
 | Connection strings and credentials | `BQConnectionInfo.cs`, `ConnectionStringParser.cs` | `docs/connection.md` | `ConnectionInfoTests` |
